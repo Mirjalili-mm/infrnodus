@@ -2107,6 +2107,7 @@ exports.submit = function(req, res, next) {
                 },
 
                 contextids: contexts,
+                internal: 1,
             }
 
             entries.submit(req, res)
