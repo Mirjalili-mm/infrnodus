@@ -312,16 +312,9 @@ exports.submit = function(req, res, next) {
        // Ok, now on to the account creation
        else {
 
-         // Do we have a setting for the invitation code and the user submitted it but it's not right?
-
-         if (options.invite.length > 0 && data.invite.length > 0 && data.invite != options.invite) {
-             res.send({errormsg:"Please, enter the correct invitation code or leave the field empty to create an account."});
-         }
-
          // As there's no invitation code or it's not right, let's proceed to create a subscription for the user
-         else {
 
-           if (data.invite.length == 0 && options.chargebee && options.chargebee.site && options.chargebee.api_key ) {
+           if (options.chargebee && options.chargebee.site && options.chargebee.api_key ) {
 
                             // here we call for ChargeBee
                             var chargebee_site = options.chargebee.site;
@@ -356,20 +349,13 @@ exports.submit = function(req, res, next) {
                                 res.send({ hosted_page: result.hosted_page })
                             }
                         })
-                } else if (
-                    options.invite.length > 0 &&
-                    data.invite == options.invite
-                ) {
+                } else {
                     create_user()
                     res.send({ moveon: '/login?login=' + data.username })
-                } else {
-                    res.send({
-                        errormsg: 'Please, enter the correct invitation code. ',
-                    })
                 }
             }
         }
-    })
+    )
 
 
     function create_user(redirecting) {
